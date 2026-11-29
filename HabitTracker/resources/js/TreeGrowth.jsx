@@ -1,4 +1,5 @@
 import React from 'react';
+// reactが使えるようにライブラリをインポート
 
 export default function TreeGrowth({
     ringCount = 0,
@@ -7,6 +8,7 @@ export default function TreeGrowth({
     missedDays = 0,
     status = 'ongoing',
     recoveryCount = 0,
+    // propsとしてHTMLの値を受け取る
 }) {
     const count = Math.max(0, Math.floor(Number(ringCount) || 0));
     const target = Math.max(1, Number(targetDays) || 1);
@@ -29,8 +31,9 @@ export default function TreeGrowth({
         !isCompleted && (status === 'withered' || missed >= 2);
 
     return (
+        // 画面を返す
         <div className={`tree-growth${grayWholeTree ? ' is-gray' : ''}`}>
-            <svg
+            <svg //図形を書く 
                 className="tree-growth__svg"
                 width={size}
                 height={size}
@@ -38,7 +41,7 @@ export default function TreeGrowth({
                 role="img"
                 aria-label={`年輪${count}本、目標${target}日`}
             >
-                <circle
+                <circle //円を書く（木の土台）
                     cx={center}
                     cy={center}
                     r={outerRadius}
@@ -46,12 +49,14 @@ export default function TreeGrowth({
                     stroke="none"
                 />
 
-                {Array.from({ length: count }, (_, index) => {
+                {Array.from({ length: count }, (_, index) => {//count分年輪を作る
                     const ringNumber = index + 1;
+                    //今日達成していて、今の年輪が一番外ならtrue
                     const isTodayRing =
                         completedToday && ringNumber === count;
                     const isTenMark = ringNumber % 10 === 0;
 
+                    // 昨日の年輪を判定する
                     const isYesterdayRing =
                         !isCompleted &&
                         !grayWholeTree &&
@@ -81,28 +86,29 @@ export default function TreeGrowth({
                             : 1;
 
                     const grayStrokeWidth = ringStep * 0.35;
-const todayStrokeWidth = ringStep * 0.45;
+                    const todayStrokeWidth = ringStep * 0.45;
 
-const radius = isTodayRing
-    ? outerRadius - todayStrokeWidth / 2
-    : isYesterdayRing && !completedToday
-        ? outerRadius - grayStrokeWidth / 2
-        : firstRadius + (ringNumber - 0.5) * ringStep;;
+                    const radius = isTodayRing
+                        ? outerRadius - todayStrokeWidth / 2
+                            : isYesterdayRing && !completedToday
+                                ? outerRadius - grayStrokeWidth / 2
+                                    : firstRadius + (ringNumber - 0.5) * ringStep;;
 
                     return (
                         <circle
-                            key={ringNumber}
-                            cx={center}
-                            cy={center}
-                            r={radius}
-                            fill="none"
-                            stroke={stroke}
+                            key={ringNumber}//年輪の番号
+                            cx={center}//円の中心
+                            cy={center}//円の中心
+                            r={radius}//半径
+                            fill="none"//中が塗られない円になる
+                            stroke={stroke}//円周の色
                             strokeWidth={strokeWidth}
                         />
                     );
                 })}
 
                 <circle
+                //木の中心
                     cx={center}
                     cy={center}
                     r="5"

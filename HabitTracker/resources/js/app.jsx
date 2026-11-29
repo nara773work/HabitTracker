@@ -8,9 +8,20 @@ document.querySelectorAll('[data-tree-growth]').forEach((element) => {
         ringCount={element.dataset.ringCount}
         targetDays={element.dataset.targetDays}
         completedToday={element.dataset.completedToday === '1'}
-        mstatus={element.dataset.status}
+        status={element.dataset.status}
         recoveryCount={Number(element.dataset.recoveryCount)}
         missedDays={Number(element.dataset.missedDays)}
     />
 );
 });
+
+// コード読解です。以下はコードとは関係ありません。
+
+
+// Reactが使えるようにライブラリをインポート
+// Dom操作できるようにライブラリをインポート
+// 自作コンポーネントを読み込む
+
+// data-tree-grouthという属性を持つHTML要素を探す
+// その属性にTreeGrouthというコンポーネントを配置する
+// そのコンポーネントにはHTMLから変数を受け取り、propsとして値を受け取る
