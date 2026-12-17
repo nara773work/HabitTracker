@@ -85,14 +85,19 @@ git clone https://github.com/nara773work/HabitTracker
 cd ディレクトリ名
 ```
 
-### PHPの依存関係のインストール
-```bash
-composer install
-```
-
 ### 環境変数を設定
 ```bash
 cp .env.example .env
+```
+
+### PHPの依存関係のインストール
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php84-composer:latest \
+    composer install --ignore-platform-reqs
 ```
 
 ### コンテナの起動
@@ -105,9 +110,10 @@ cp .env.example .env
 ./vendor/bin/sail artisan key:generate
 ```
 
-### JavaScriptの依存関係をインストール
+### フロントエンドのビルド
 ```bash
 ./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
 ```
 
 ### DB作成・初期データ投入 
