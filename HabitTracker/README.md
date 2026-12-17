@@ -87,7 +87,7 @@ cd ディレクトリ名
 
 ### PHPの依存関係のインストール
 ```bash
-./vendor/bin/sail composer install
+composer install
 ```
 
 ### 環境変数を設定
