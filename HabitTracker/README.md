@@ -112,12 +112,12 @@ cp .env.example .env
 
 ### DB作成・初期データ投入 
 ```bash
-sail artisan migrate:fresh --seed
+./vendor/bin/sail artisan migrate:fresh --seed
 ```
 ※初期データが不要な場合は以下のコマンドを実行してください
 
 ```bash
-sail artisan migrate:fresh 
+./vendor/bin/sail artisan migrate:fresh 
 ```
 
 ### Viteを起動
@@ -127,7 +127,7 @@ sail artisan migrate:fresh
 
 ### コードの整列
 ```bash
-sail pint
+./vendor/bin/sail pint
 ```
 
 ### URL
