@@ -28,6 +28,7 @@
 
 ### デモ動画
 ※mp4形式のためissue管理の「動作確認用動画」にデモ動画を載せました。そちらをご確認ください。
+https://github.com/nara773work/HabitTracker/issues
 
 ## 使用技術
 - PHP8.5.12
@@ -84,6 +85,11 @@ git clone https://github.com/nara773work/HabitTracker
 cd ディレクトリ名
 ```
 
+### PHPの依存関係のインストール
+```bash
+./vendor/bin/sail composer install
+```
+
 ### 環境変数を設定
 ```bash
 cp .env.example .env
@@ -92,11 +98,6 @@ cp .env.example .env
 ### コンテナの起動
 ```bash
 ./vendor/bin/sail up -d
-```
-
-### PHPの依存関係のインストール
-```bash
-./vendor/bin/sail composer install
 ```
 
 ### アプリケーションキーを作成
