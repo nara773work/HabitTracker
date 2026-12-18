@@ -110,10 +110,15 @@ docker run --rm \
 ./vendor/bin/sail artisan key:generate
 ```
 
-### フロントエンドのビルド
+### DB接続をmysqlに変更する
+.envを以下のように変更する
 ```bash
-./vendor/bin/sail npm install
-./vendor/bin/sail npm run build
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
 ### DB作成・初期データ投入 
